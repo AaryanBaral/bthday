@@ -1,0 +1,147 @@
+:root {
+  --bg: #fff1f4; /* replaced at runtime from CONFIG.background.base */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden; /* the spinning ring's rotated box would otherwise widen the page on phones */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---- Background ---------------------------------------------------------- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.75;
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+.glow-1 { top: -22vmax; left: -18vmax; }
+.glow-2 { top: -18vmax; right: -22vmax; animation-duration: 29s; animation-delay: -6s; }
+.glow-3 { bottom: -26vmax; left: -10vmax; animation-duration: 33s; animation-delay: -12s; }
+.glow-4 { bottom: -24vmax; right: -16vmax; animation-duration: 27s; animation-delay: -3s; }
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6vmax, 4vmax) scale(1.12); }
+  100% { transform: translate(-4vmax, 7vmax) scale(0.94); }
+}
+
+.floaters {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Round frame --------------------------------------------------------- */
+
+.frame {
+  position: relative;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.85),
+    0 0 0 8px rgba(255, 143, 171, 0.55),
+    0 30px 90px -20px rgba(214, 90, 130, 0.55);
+}
+
+/* A slowly turning dotted ring just outside the frame */
+.frame::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 3px dotted rgba(255, 120, 155, 0.6);
+  animation: spin 80s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.portrait {
+  display: block;
+  border-radius: 50%;
+  touch-action: none; /* dragging a finger moves the hover bulge instead of the page */
+  will-change: filter;
+}
+
+/* ---- Tap hearts ---------------------------------------------------------- */
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  opacity: 0;
+  animation-name: float-up;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(calc(var(--drift) * 0.15), calc(var(--rise) * 0.1)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), var(--rise)) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .frame::before {
+    animation: none;
+  }
+
+  @keyframes float-up {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}

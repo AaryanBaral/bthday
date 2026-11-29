@@ -1,0 +1,10 @@
+node_modules
+dist
+
+# Your original photos and the preview stay on your machine.
+# Only src/data/pixels.json (box colors) is part of the site.
+photos/
+
+.DS_Store
+.vercel
+__pycache__

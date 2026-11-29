@@ -1,0 +1,4 @@
+Pillow>=10
+numpy
+# Optional: finds the face and eyes automatically. Without it, pass --crop / --left-eye / --right-eye.
+opencv-python-headless
