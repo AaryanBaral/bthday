@@ -132,8 +132,10 @@ portrait.outline(true)           // outline the animated eye and cheek regions
 ## Deploy to Vercel
 
 1. Push this folder to a GitHub repo. `photos/` is ignored, so the photo stays local.
-2. In Vercel, **Add New → Project** and import the repo. It detects Vite on its
-   own: build command `npm run build`, output folder `dist`.
+2. In Vercel, **Add New → Project** and import the repo. `vercel.json` sets it
+   up as a plain Vite site: build command `npm run build`, output folder `dist`.
+   The Python script in `scripts/` only runs on your machine and is not deployed,
+   so don't add it as a service.
 3. Deploy.
 
 You can also deploy from this folder with `npx vercel`.
